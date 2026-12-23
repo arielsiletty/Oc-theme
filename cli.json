@@ -8,7 +8,7 @@
     "sidebar": "hide"
   },
   "tabs": {
-    "mode": "on",
+    "mode": "off",
     "layout": "horizontal",
     "indicators": "status"
   },
