@@ -407,6 +407,28 @@ function styleHome(context: any) {
   styleHeader(root)
 }
 
+function hidePopups(root: any) {
+  walk(root, (node) => {
+    // OpenCode's top-right toast notification.
+    const border = node.border
+    const sideBorders =
+      Array.isArray(border) && border.includes("left") && border.includes("right")
+    if (
+      Number(node.zIndex) === 2600 &&
+      Number(node.top) === 1 &&
+      Number(node.right) === 2 &&
+      sideBorders
+    ) {
+      assign(node, { visible: false })
+    }
+    // Slash/@ autocomplete popup that floats above the composer and covers the header.
+    if (Number(node.zIndex) === 100 && node.top !== undefined) {
+      const scroll = findNode(node, (child) => String(child.id ?? "").startsWith("scrollbox"))
+      if (scroll) assign(node, { visible: false })
+    }
+  })
+}
+
 function styleSession(context: any) {
   const root = context.renderer.root
   const textarea = findTextarea(root)
@@ -458,6 +480,7 @@ export default Plugin.define({
 
     const apply = () => {
       try {
+        hidePopups(context.renderer.root)
         const route = context.ui.router.current().type
         if (route === "home") styleHome(context)
         else if (route === "session") styleSession(context)
@@ -472,7 +495,7 @@ export default Plugin.define({
     }
 
     const first = setTimeout(apply, 300)
-    const timer = setInterval(apply, 500)
+    const timer = setInterval(apply, 150)
 
     return () => {
       clearTimeout(first)
