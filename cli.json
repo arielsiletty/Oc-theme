@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "claude-code",
+    "mode": "system"
+  },
+  "session": {
+    "sidebar": "hide"
+  },
+  "tabs": {
+    "mode": "on",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "mini": {
+    "work_spinner": "block-low-comet",
+    "turn_summary": "show",
+    "thinking": "show",
+    "tools": "hide",
+    "shell_output": "hide",
+    "footer": "show",
+    "mono": true
+  },
+  "prompt": {
+    "hints": false
+  }
+}
